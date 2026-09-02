@@ -35,6 +35,7 @@ const getNavigationSections = (userRole?: string) => {
     '/dashboard',
     '/customers', // Customers
     '/products', // Products  
+    '/categories', // categories
     '/orders', // Orders
     '/shopify/orders', // Orders synced with Shopify
     '/shopify/customers', // Also allow shopify customers since they mentioned shopify orders

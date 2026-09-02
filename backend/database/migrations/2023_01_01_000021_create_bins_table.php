@@ -15,16 +15,25 @@ return new class extends Migration
         Schema::create('bins', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->decimal('length', 8, 2)->nullable();
+
+            $table->foreignId('unit_id')->constrained()->cascadeOnDelete();
+
+            $table->integer('row_index');
+            $table->integer('column_index');
+
+            $table->foreignId('product_id')->constrained();
+
+            $table->integer('capacity');
+            $table->string('location')->nullable();
+
             $table->decimal('width', 8, 2)->nullable();
             $table->decimal('height', 8, 2)->nullable();
-            $table->decimal('volume_capacity', 10, 2)->nullable();
-            $table->string('location')->nullable();
-            $table->foreignId('sku_matrix_id')->nullable();
+            $table->decimal('depth', 8, 2)->nullable();
             $table->string('status')->default('active');
             $table->timestamps();
             $table->softDeletes();
         });
+
     }
 
     /**
